@@ -5,7 +5,7 @@ export interface Track {
 }
 
 export const currentTrack: Track = {
-  title: "BIRDS OF A FEATHER",
-  artist: "Billie Eilish",
-  spotifyId: "6dOtVTDdiauQNBQEDOtlAB",
+  title: "Mr. Brightside",
+  artist: "The Killers",
+  spotifyId: "003vvx7Niy0yvhvHt4a68B",
 };

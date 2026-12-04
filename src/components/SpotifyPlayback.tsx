@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play, RotateCcw } from "lucide-react";
+import { Pause, Play, Repeat, Shuffle, SkipBack, SkipForward } from "lucide-react";
 import type { Track } from "../data/currentTrack";
 
 interface SpotifyController {
@@ -118,6 +118,9 @@ const SpotifyPlayback = ({ track }: { track: Track }) => {
         )}
       </div>
       <div className="music-controls" role="group" aria-label="Playback controls">
+        <button className="music-action" type="button" aria-label="Shuffle" title="Shuffle needs multiple tracks" disabled>
+          <Shuffle aria-hidden="true" />
+        </button>
         <button
           className="music-action"
           type="button"
@@ -126,7 +129,7 @@ const SpotifyPlayback = ({ track }: { track: Track }) => {
           disabled={!controller}
           onClick={() => controller?.restart()}
         >
-          <RotateCcw aria-hidden="true" />
+          <SkipBack aria-hidden="true" />
         </button>
         <button
           className="music-action music-play"
@@ -137,6 +140,12 @@ const SpotifyPlayback = ({ track }: { track: Track }) => {
           onClick={() => isPaused ? controller?.resume() : controller?.pause()}
         >
           {isPaused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+        </button>
+        <button className="music-action" type="button" aria-label="Next track" title="No next track" disabled>
+          <SkipForward aria-hidden="true" />
+        </button>
+        <button className="music-action" type="button" aria-label="Repeat" title="Repeat unavailable" disabled>
+          <Repeat aria-hidden="true" />
         </button>
       </div>
     </>
