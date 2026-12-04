@@ -3,22 +3,20 @@ import {
   HeroSection,
   AboutSection,
   ProjectsSection,
-  SkillsSection,
   Footer,
 } from "./components";
 
-// Main App Component
-const App: React.FC = () => {
-  return (
-    <div className="font-sans text-gray-900">
-      <Navbar />
+const App = () => (
+  <div className="site-shell">
+    <a className="skip-link" href="#main-content">Skip to content</a>
+    <Navbar />
+    <main id="main-content" tabIndex={-1}>
       <HeroSection />
-      <AboutSection />
       <ProjectsSection />
-      <SkillsSection />
-      <Footer />
-    </div>
-  );
-};
+      <AboutSection />
+    </main>
+    <Footer />
+  </div>
+);
 
 export default App;
