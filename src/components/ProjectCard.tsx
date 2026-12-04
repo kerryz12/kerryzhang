@@ -1,6 +1,6 @@
 import type { Project } from "../data/projects";
 
-const ProjectCard = ({ id, title, description, link, linkLabel, preview }: Project) => (
+const ProjectCard = ({ id, title, description, link, linkLabel }: Project) => (
   <li id={id} className="project-item">
     <a
       className="project-row"
@@ -14,11 +14,6 @@ const ProjectCard = ({ id, title, description, link, linkLabel, preview }: Proje
         <h3 id={`${id}-title`}>{title}</h3>
         <p id={`${id}-description`}>{description}</p>
       </div>
-      {preview && (
-        <div className="project-preview">
-          <img src={preview} alt="" width="108" height="56" loading="lazy" />
-        </div>
-      )}
       <span className="project-action" id={`${id}-action`}>{linkLabel}</span>
     </a>
   </li>

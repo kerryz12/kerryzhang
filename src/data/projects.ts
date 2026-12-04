@@ -1,12 +1,9 @@
-import guessTheWordPreview from "../assets/guesstheword.png";
-
 export interface Project {
   id: string;
   title: string;
   description: string;
   link: string;
   linkLabel: string;
-  preview?: string;
 }
 
 export const selectedProjects: Project[] = [
@@ -16,7 +13,6 @@ export const selectedProjects: Project[] = [
     description: "Ask an AI yes-or-no questions to uncover the daily word.",
     link: "https://guesstheworddaily.onrender.com/",
     linkLabel: "Play",
-    preview: guessTheWordPreview,
   },
   {
     id: "project-song-of-the-day",

@@ -1,5 +1,5 @@
 const Footer = () => (
-  <footer className="site-footer">
+  <footer className="site-footer container">
     <p>© {new Date().getFullYear()} Kerry Zhang</p>
     <nav aria-label="Contact and profiles">
       <ul className="contact-links">
