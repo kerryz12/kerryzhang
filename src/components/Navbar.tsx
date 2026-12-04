@@ -4,7 +4,6 @@ import { Menu, X } from "lucide-react";
 const sections = [
   { label: "Work", id: "projects" },
   { label: "Skills", id: "skills" },
-  { label: "Music", id: "music" },
   { label: "About", id: "about" },
 ];
 

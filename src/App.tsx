@@ -4,7 +4,6 @@ import {
   AboutSection,
   ProjectsSection,
   SkillsSection,
-  MusicSection,
   Footer,
 } from "./components";
 
@@ -16,7 +15,6 @@ const App = () => (
       <HeroSection />
       <ProjectsSection />
       <SkillsSection />
-      <MusicSection />
       <AboutSection />
     </main>
     <Footer />
