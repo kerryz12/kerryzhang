@@ -1,16 +1,18 @@
 import { useState } from "react";
 import { Check, Link2 } from "lucide-react";
-import { SiApplemusic } from "react-icons/si";
+import { SiSpotify } from "react-icons/si";
 import type { Track } from "../data/currentTrack";
+import SpotifyPlayback from "./SpotifyPlayback";
 import WindowDots from "./WindowDots";
 
 const MusicPlayer = ({ track }: { track: Track }) => {
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
   const trackName = `${track.title} by ${track.artist}`;
+  const listenUrl = `https://open.spotify.com/track/${track.spotifyId}`;
 
   const copyTrackLink = async () => {
     try {
-      await navigator.clipboard.writeText(track.listenUrl);
+      await navigator.clipboard.writeText(listenUrl);
       setCopyStatus("copied");
     } catch {
       setCopyStatus("failed");
@@ -18,22 +20,23 @@ const MusicPlayer = ({ track }: { track: Track }) => {
   };
 
   return (
-    <div className="music-player" role="group" aria-label={trackName}>
+    <div className="music-player" role="group" aria-label={`Now playing ${trackName}`}>
       <div className="window-bar music-bar">
         <WindowDots />
+        <span className="music-title">Now Playing</span>
         <p className="music-status" role="status">
-          {copyStatus === "copied" && "Link copied"}
-          {copyStatus === "failed" && "Copy unavailable"}
+          {copyStatus === "copied" && "Copied"}
+          {copyStatus === "failed" && "Copy failed"}
         </p>
         <a
           className="music-action"
-          href={track.listenUrl}
+          href={listenUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Open ${track.title} in Apple Music`}
-          title="Open in Apple Music"
+          aria-label={`Open ${track.title} in Spotify`}
+          title="Open in Spotify"
         >
-          <SiApplemusic aria-hidden="true" />
+          <SiSpotify aria-hidden="true" />
         </a>
         <button
           className="music-action"
@@ -45,14 +48,7 @@ const MusicPlayer = ({ track }: { track: Track }) => {
           {copyStatus === "copied" ? <Check aria-hidden="true" /> : <Link2 aria-hidden="true" />}
         </button>
       </div>
-      <iframe
-        className="music-screen"
-        title={`Apple Music player for ${trackName}`}
-        src={track.embedUrl}
-        loading="lazy"
-        allow="autoplay *; encrypted-media *"
-        sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
-      />
+      <SpotifyPlayback key={track.spotifyId} track={track} />
     </div>
   );
 };

@@ -6,7 +6,6 @@ import {
   SiExpress,
   SiGit,
   SiHtml5,
-  SiLinux,
   SiNodedotjs,
   SiPostgresql,
   SiPython,
@@ -40,7 +39,6 @@ export const skillPoints = {
   C: { group: "systems", x: 83, y: 18, icon: SiC },
   "C++": { group: "systems", x: 77, y: 36, icon: SiCplusplus },
   Java: { group: "systems", x: 84, y: 75, icon: FaJava },
-  Linux: { group: "systems", x: 59, y: 87, icon: SiLinux },
   Git: { group: "systems", x: 23, y: 88, icon: SiGit },
 } satisfies Record<string, { group: keyof typeof skillGroups; x: number; y: number; icon: IconType }>;
 
@@ -59,6 +57,4 @@ export const skillConnections: [SkillName, SkillName][] = [
   ["Express", "C++"],
   ["C", "C++"],
   ["C++", "Java"],
-  ["Java", "Linux"],
-  ["Linux", "Git"],
 ];
