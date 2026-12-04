@@ -64,8 +64,8 @@ const Navbar = () => {
             </li>
           </ul>
         </nav>
+        <div className="scroll-progress" aria-hidden="true" />
       </div>
-      <div className="scroll-progress" aria-hidden="true" />
     </header>
   );
 };

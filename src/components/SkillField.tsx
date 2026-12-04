@@ -27,14 +27,14 @@ const formations = [
   },
 ];
 
-const SkillField = ({ formation }: { formation: number }) => {
+const SkillField = ({ formation, paused }: { formation: number; paused: boolean }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const scene = useRef({ formation, redraw: () => {} });
+  const scene = useRef({ formation, paused, redraw: () => {} });
 
   useEffect(() => {
-    scene.current.formation = formation;
+    Object.assign(scene.current, { formation, paused });
     scene.current.redraw();
-  }, [formation]);
+  }, [formation, paused]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -51,15 +51,17 @@ const SkillField = ({ formation }: { formation: number }) => {
     let height = 0;
     let frame = 0;
     let visible = true;
+    let seconds = 0;
     let pointer: { x: number; y: number } | null = null;
     let pulse: { x: number; y: number; start: number } | null = null;
 
     const draw = (timestamp: number) => {
       frame = 0;
-      const animated = !motion.matches;
-      const seconds = animated ? timestamp * 0.001 : 0;
+      const animated = !state.paused && !motion.matches;
+      if (animated) seconds = timestamp * 0.001;
       const scale = Math.min(width * 0.44, height * 0.47);
       const connectionDistance = Math.max(38, scale * 0.34);
+      if (pulse && timestamp - pulse.start > 1700) pulse = null;
       const pulseRadius = pulse ? (timestamp - pulse.start) * 0.29 : 0;
       const reach = 120;
       context.clearRect(0, 0, width, height);
@@ -76,7 +78,8 @@ const SkillField = ({ formation }: { formation: number }) => {
         const dx = node.drawX - pulse.x;
         const dy = node.drawY - pulse.y;
         const distance = Math.hypot(dx, dy);
-        const push = 15 * Math.exp(-((distance - pulseRadius) / 35) ** 2 - pulseRadius / 255);
+        const offset = (distance - pulseRadius) / 35;
+        const push = 15 * Math.exp(-offset * offset - pulseRadius / 255);
         node.drawX += push * dx / (distance || 1);
         node.drawY += push * dy / (distance || 1);
       });
@@ -154,7 +157,7 @@ const SkillField = ({ formation }: { formation: number }) => {
     };
     const leave = () => { pointer = null; };
     const fire = (event: PointerEvent) => {
-      if (!motion.matches) pulse = { ...location(event), start: performance.now() };
+      if (!state.paused && !motion.matches) pulse = { ...location(event), start: performance.now() };
     };
 
     size.observe(canvas);

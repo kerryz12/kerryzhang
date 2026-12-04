@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Braces, Cpu, PanelsTopLeft } from "lucide-react";
+import { Braces, Cpu, PanelsTopLeft, Pause, Play } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import SkillField from "./SkillField";
 
@@ -26,6 +26,7 @@ const skillAreas = [
 
 const SkillsSection = () => {
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
   const area = skillAreas[active];
 
   return (
@@ -34,7 +35,15 @@ const SkillsSection = () => {
         <SectionHeading id="skills-title" title="Skills" />
         <div className="skills-grid">
           <div className="skills-visual">
-            <SkillField formation={active} />
+            <SkillField formation={active} paused={paused} />
+            <button
+              className="motion-control skill-motion"
+              type="button"
+              aria-label={paused ? "Play constellation motion" : "Pause constellation motion"}
+              onClick={() => setPaused(!paused)}
+            >
+              {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+            </button>
             <div className="skill-switch" role="group" aria-label="Skill area">
               {skillAreas.map(({ title, icon: Icon }, index) => (
                 <button
