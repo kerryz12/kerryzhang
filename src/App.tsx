@@ -3,6 +3,8 @@ import {
   HeroSection,
   AboutSection,
   ProjectsSection,
+  SkillsSection,
+  MusicSection,
   Footer,
 } from "./components";
 
@@ -13,6 +15,8 @@ const App = () => (
     <main id="main-content" tabIndex={-1}>
       <HeroSection />
       <ProjectsSection />
+      <SkillsSection />
+      <MusicSection />
       <AboutSection />
     </main>
     <Footer />

@@ -12,7 +12,8 @@ const vertexShader = `
     float radius = 1.28 + 0.62 * cos(3.0 * t);
     vec3 knot = vec3(radius * cos(2.0 * t), radius * sin(2.0 * t), 0.71 * sin(3.0 * t));
     vec3 orbit = vec3(1.58 * cos(2.0 * t), 1.56 * sin(2.0 * t), 0.57 * sin(3.0 * t));
-    return mix(knot, orbit, uForm);
+    vec3 ring = vec3(1.65 * cos(t), 1.65 * sin(t), 0.15 * sin(2.0 * t));
+    return mix(mix(knot, orbit, min(uForm, 1.0)), ring, max(uForm - 1.0, 0.0));
   }
 
   vec2 rotate(vec2 point, float angle) {
@@ -34,7 +35,7 @@ const vertexShader = `
     vec3 tangent = normalize(center(t + 0.004) - center(t - 0.004));
     vec3 lateral = normalize(cross(tangent, vec3(0.0, 0.0, 1.0)));
     vec3 vertical = normalize(cross(tangent, lateral));
-    float twist = t * 2.0 + 0.53 * sin(t * 3.0 + uForm) + 0.27;
+    float twist = mix(t * 2.0 + 0.53 * sin(t * 3.0 + uForm) + 0.27, 0.23 * sin(2.0 * t), max(uForm - 1.0, 0.0));
     vec3 across = cos(twist) * lateral + sin(twist) * vertical;
     vec3 normal = normalize(cross(tangent, across));
     float breadth = 0.43 + 0.12 * sin(t * 3.0 + 1.0);

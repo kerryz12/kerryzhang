@@ -3,7 +3,7 @@ import { Pause, Play } from "lucide-react";
 import { createSculpture } from "../visuals/sculpture";
 
 const motionPreference = "(prefers-reduced-motion: reduce)";
-const forms = ["Knot", "Orbit"] as const;
+const forms = ["Knot", "Orbit", "Ring"] as const;
 const arrowRotation = new Map<string, [number, number]>([
   ["ArrowLeft", [-0.18, 0]],
   ["ArrowRight", [0.18, 0]],

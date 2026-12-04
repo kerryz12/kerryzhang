@@ -1,3 +1,4 @@
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import Sculpture from "./Sculpture";
 
 const HeroSection = () => (
@@ -6,7 +7,18 @@ const HeroSection = () => (
       <div className="hero-copy">
         <h1 id="site-title"><span>Kerry</span>{" "}<span>Zhang</span></h1>
         <p className="hero-role">Software developer</p>
-        <a className="hero-link" href="#projects">View work</a>
+        <ul className="hero-socials" role="list">
+          <li>
+            <a href="https://github.com/kerryz12" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <FaGithub aria-hidden="true" />
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/kerry-zhang-ee" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <FaLinkedin aria-hidden="true" />
+            </a>
+          </li>
+        </ul>
       </div>
       <Sculpture />
     </div>
