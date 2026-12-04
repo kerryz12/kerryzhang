@@ -2,6 +2,7 @@ import React from "react";
 import { ArrowUpRight } from "lucide-react";
 
 interface ProjectProps {
+  id?: string;
   title: string;
   description: string;
   image: string;
@@ -21,6 +22,7 @@ const displayUrl = (link: string) => {
 };
 
 const ProjectCard: React.FC<ProjectProps> = ({
+  id,
   title,
   description,
   image,
@@ -31,10 +33,11 @@ const ProjectCard: React.FC<ProjectProps> = ({
 }) => {
   return (
     <a
+      id={id}
       href={link}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-colors duration-200 hover:border-gray-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${featured ? "md:col-span-2 md:flex-row" : ""
+      className={`group flex scroll-mt-20 flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-colors duration-200 hover:border-gray-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${featured ? "md:col-span-2 md:flex-row" : ""
         }`}
     >
       <div
