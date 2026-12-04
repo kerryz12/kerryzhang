@@ -3,7 +3,7 @@ import ProjectCard from "./ProjectCard";
 import SectionHeading from "./SectionHeading";
 
 const ProjectsSection = () => (
-  <section className="work" id="projects" aria-labelledby="work-title">
+  <section className="work graph-paper" id="projects" aria-labelledby="work-title">
     <div className="container">
       <SectionHeading id="work-title" title="My projects" />
       <ul className="project-grid" role="list">
