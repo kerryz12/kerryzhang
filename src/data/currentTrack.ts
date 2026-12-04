@@ -5,7 +5,7 @@ export interface Track {
 }
 
 export const currentTrack: Track = {
-  title: "Mr. Brightside",
-  artist: "The Killers",
-  spotifyId: "003vvx7Niy0yvhvHt4a68B",
+  title: "Save Your Tears",
+  artist: "The Weeknd",
+  spotifyId: "5QO79kh1waicV47BqGRL3g",
 };
