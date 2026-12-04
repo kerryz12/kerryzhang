@@ -43,12 +43,8 @@ const Footer: React.FC = () => {
         <div className="grid gap-12 border-t border-gray-200 pt-12 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-4">
             <h3 className="text-xl font-bold text-gray-900">Kerry Zhang</h3>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-gray-600">
-              Passionate about developing software, building real-world
-              solutions, and learning new things.
-            </p>
 
-            <div className="mt-6 flex gap-5 text-gray-700">
+            <div className="mt-4 flex gap-5 text-gray-700">
               {socials.map((social) => (
                 <a
                   key={social.label}

@@ -7,8 +7,6 @@ const skillAreas = [
   {
     title: "Interfaces",
     icon: PanelsTopLeft,
-    description:
-      "I build browser interfaces for games, social apps, and dashboards.",
     skills: [
       "React",
       "TypeScript",
@@ -23,8 +21,6 @@ const skillAreas = [
   {
     title: "Back end",
     icon: Braces,
-    description:
-      "I build APIs and work with the databases that power web apps.",
     skills: [
       "Node.js",
       "Express.js",
@@ -40,8 +36,6 @@ const skillAreas = [
   {
     title: "Systems",
     icon: Cpu,
-    description:
-      "I work with C and C++ for embedded code and Java for desktop apps.",
     skills: ["C/C++", "Java", "JavaFX"],
     project: projects.dbManager,
     example: "A JavaFX desktop app for organizing school assignments.",
@@ -49,8 +43,6 @@ const skillAreas = [
   {
     title: "Workflow",
     icon: GitBranch,
-    description:
-      "I use version control, containers, and continuous integration to organize and build software.",
     skills: ["Git", "Linux", "Docker", "CI/CD (Travis)", "Agile/Scrum"],
     project: projects.wearableHealthMonitor,
     example: "Source code and Git history for my wearable capstone project.",
@@ -65,10 +57,7 @@ const SkillsSection = () => {
   return (
     <section id="skills" className="bg-white py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
-        <SectionHeading
-          title="My Skills"
-          description="Pick an area to see which tools I use and how they show up in my projects."
-        />
+        <SectionHeading title="My Skills" />
 
         <div className="grid rounded-xl border border-gray-200 bg-white md:grid-cols-[13rem_minmax(0,1fr)] lg:grid-cols-[16rem_minmax(0,1fr)]">
           <fieldset className="min-w-0 rounded-t-xl border-b border-gray-200 bg-gray-50 p-3 sm:p-4 md:rounded-l-xl md:rounded-tr-none md:border-b-0 md:border-r">
@@ -105,11 +94,8 @@ const SkillsSection = () => {
             <h3 className="text-2xl font-bold text-gray-900">
               {activeArea.title}
             </h3>
-            <p className="mt-2 max-w-2xl leading-relaxed text-gray-700">
-              {activeArea.description}
-            </p>
 
-            <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
+            <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
               {activeArea.skills.map((skill) => (
                 <li
                   key={skill}
