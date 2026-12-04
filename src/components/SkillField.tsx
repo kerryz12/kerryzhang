@@ -60,9 +60,9 @@ const SkillField = ({ selected, onSelect }: SkillFieldProps) => {
   return (
     <div className="skill-field graph-paper">
       <canvas className="skill-connections" ref={canvasRef} aria-hidden="true" />
-      <div role="group" aria-label="Skill constellation">
+      <div role="group" aria-label="Select a skill">
         {names.map((name) => {
-          const { group, x, y } = skillPoints[name];
+          const { group, x, y, icon: Icon } = skillPoints[name];
           return (
             <button
               key={name}
@@ -73,7 +73,7 @@ const SkillField = ({ selected, onSelect }: SkillFieldProps) => {
               aria-controls="skills-detail"
               onClick={() => onSelect(name)}
             >
-              <span className="skill-star-point" />
+              <span className="skill-star-point" aria-hidden="true"><Icon /></span>
               <span className="skill-star-label">{name}</span>
             </button>
           );

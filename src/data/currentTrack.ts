@@ -1,17 +1,13 @@
-import sampleAudioUrl from "../assets/gymnopedie-no-1.mp3";
-
 export interface Track {
   title: string;
   artist: string;
   listenUrl: string;
-  audioUrl?: string;
-  sample?: boolean;
+  embedUrl: string;
 }
 
 export const currentTrack: Track = {
-  title: "Gymnopédie No. 1",
-  artist: "Erik Satie · Robin Alciatore",
-  listenUrl: "https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg",
-  audioUrl: sampleAudioUrl,
-  sample: true,
+  title: "BIRDS OF A FEATHER",
+  artist: "Billie Eilish",
+  listenUrl: "https://music.apple.com/us/album/birds-of-a-feather/1739659134?i=1739659142",
+  embedUrl: "https://embed.music.apple.com/us/album/birds-of-a-feather/1739659134?i=1739659142&theme=dark",
 };

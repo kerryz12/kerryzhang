@@ -313,9 +313,6 @@ button { font: inherit; }
   box-shadow: 0 0.85rem 2.5rem #3f2c6214;
 }
 
-.skills-bar { min-height: 2.85rem; }
-.skills-hint { margin-inline-start: auto; }
-
 .skills-grid {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(15rem, 1fr);
@@ -356,12 +353,15 @@ button { font: inherit; }
 }
 
 .skill-star-point {
-  width: 0.65rem;
-  height: 0.65rem;
-  border: 2px solid #fbfaff;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid color-mix(in srgb, currentColor 35%, #fbfaff);
   border-radius: 50%;
-  background: currentColor;
-  box-shadow: 0 0 0 0.2rem color-mix(in srgb, currentColor 22%, transparent);
+  background: #fbfaff;
+  box-shadow: 0 0 0 0.15rem color-mix(in srgb, currentColor 13%, transparent);
+  font-size: 0.875rem;
 }
 
 .skill-star-label {
@@ -374,8 +374,8 @@ button { font: inherit; }
 .skill-star:is(:hover, :focus-visible, [aria-pressed="true"]) { z-index: 1; }
 
 .skill-star:is(:hover, :focus-visible, [aria-pressed="true"]) .skill-star-point {
-  box-shadow: 0 0 0 0.24rem color-mix(in srgb, currentColor 44%, transparent),
-    0 0 0 0.48rem color-mix(in srgb, currentColor 13%, transparent);
+  box-shadow: 0 0 0 0.18rem color-mix(in srgb, currentColor 35%, transparent),
+    0 0 0 0.38rem color-mix(in srgb, currentColor 11%, transparent);
 }
 
 .skill-star[aria-pressed="true"] .skill-star-label {
@@ -385,33 +385,34 @@ button { font: inherit; }
 .skills-detail {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 1.15rem;
   padding: clamp(1.25rem, 3vw, 2.25rem);
   border-inline-start: 1px solid #d9cdeb;
   background: #fdfaff;
 }
 
-.skill-group, .skill-project p {
-  color: var(--muted);
-  font: 600 0.8125rem/1.4 var(--mono);
+.skill-detail-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 1px solid color-mix(in srgb, currentColor 20%, #fbfaff);
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, currentColor 9%, #fbfaff);
+  font-size: 2.25rem;
 }
+
+.skill-group { font: 600 0.875rem/1.4 var(--mono); }
 
 .skills-detail h3 {
   margin-top: 0.4rem;
+  color: var(--ink);
   font: 600 clamp(1.3rem, 2.1vw, 2.15rem)/1.15 var(--mono);
   letter-spacing: -0.055em;
   overflow-wrap: anywhere;
-}
-
-.skill-project { padding-top: 0.85rem; border-top: 1px solid var(--rule); }
-
-.skill-project a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  color: var(--accent);
-  font-size: 0.9375rem;
 }
 
 .about {
@@ -446,100 +447,47 @@ button { font: inherit; }
 }
 
 .music-bar {
-  min-height: 2.6rem;
+  gap: 0;
+  min-height: 2.85rem;
+  padding-inline: 0.9rem 0.4rem;
   border-bottom: 0;
   background: transparent;
 }
 
-.music-bar h3 { color: var(--ink); font: 600 0.875rem/1.3 var(--mono); }
-.music-bar > span { margin-inline-start: auto; }
-
-.music-screen {
-  --grid-major: #baa6ff1a;
-  --grid-minor: #baa6ff0c;
-  --paper-glow: radial-gradient(ellipse at 86% 0%, #4b356d, transparent 75%);
-  margin: 0 0.4rem 0.4rem;
-  padding: clamp(0.85rem, 2.3vw, 1.3rem);
-  border-radius: 0.45rem;
-  background-color: #242038;
-  color: #f4eeff;
-  font: 500 0.8125rem/1.4 var(--mono);
+.music-status {
+  margin-inline: auto 0.25rem;
+  padding-inline-start: 0.5rem;
 }
 
-.music-track {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.9rem;
-  overflow-wrap: anywhere;
-}
-
-.track-title { font-size: clamp(1rem, 1.7vw, 1.25rem); font-weight: 700; }
-.track-artist { margin-top: 0.3rem; color: #d0c2e5; }
-
-.music-meter {
-  display: flex;
+.music-action {
+  display: grid;
   flex: none;
-  align-items: center;
-  gap: 0.2rem;
-  color: #ceafff;
-}
-
-.music-meter span { width: 0.17rem; border-radius: 1rem; background: currentColor; }
-
-.music-controls {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 0.85rem;
-  margin-top: 0.9rem;
-}
-
-.music-play {
-  display: grid;
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
   padding: 0;
-  border: 1px solid #ad93d7;
-  border-radius: 0.45rem;
-  background: #e6d8ff;
-  color: #30204d;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--accent);
+  font-size: 1rem;
   cursor: pointer;
 }
 
-.music-play:hover { background: #f3ebff; }
-.music-screen :is(a, button, input):focus-visible { outline: 2px solid #e8d8ff; outline-offset: 3px; }
+.music-action svg { width: 1.05rem; height: 1.05rem; }
+.music-action:hover { background: #e8def8; }
+.music-action:focus-visible { outline-offset: -4px; }
 
-.music-seek {
+.music-screen {
   display: block;
-  width: 100%;
-  height: 1.5rem;
-  margin: 0;
-  accent-color: #d3baff;
-  cursor: pointer;
+  width: calc(100% - 0.8rem);
+  height: 175px;
+  margin: 0 0.4rem 0.4rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #242038;
+  color-scheme: dark;
 }
-
-.music-seek:disabled { cursor: default; opacity: 0.55; }
-
-.music-time {
-  display: flex;
-  justify-content: space-between;
-  color: #d0c2e5;
-  font-variant-numeric: tabular-nums;
-}
-
-.music-error { margin-top: 0.55rem; color: #ffd4dc; }
-
-.music-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  margin-top: 0.3rem;
-  color: #e1d0ff;
-}
-
-.music-link:hover { color: #fff; }
 
 .site-footer {
   border-top: 1px solid var(--rule);
@@ -592,15 +540,15 @@ button { font: inherit; }
   .skills-grid, .about-inner { grid-template-columns: 1fr; }
 
   .skills-detail {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: start;
-    gap: 0.8rem;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.9rem;
     border-top: 1px solid #d9cdeb;
     border-inline-start: 0;
   }
 
-  .skill-project { padding: 0 0 0 0.8rem; border-top: 0; border-inline-start: 1px solid var(--rule); }
+  .skill-detail-icon { width: 3rem; height: 3rem; border-radius: 0.6rem; font-size: 1.5rem; }
 }
 
 @media (max-width: 35rem) {
@@ -618,13 +566,7 @@ button { font: inherit; }
   .project-window:is(:hover, :focus-visible) { transform: translateY(-0.3rem); }
   .window-preview img { transition: transform 420ms cubic-bezier(0.2, 0.78, 0.27, 1); }
   .project-window:is(:hover, :focus-visible) img { transform: scale(1.04); }
-  .music-meter[data-playing="true"] span { animation: meter 780ms ease-in-out infinite alternate; }
   :is(a, button) { transition: color 160ms ease, background-color 180ms ease; }
-
-  @keyframes meter {
-    from { transform: scaleY(0.4); }
-    to { transform: scaleY(1.05); }
-  }
 
   @keyframes arrive {
     from { opacity: 0; transform: translateY(1.25rem); }

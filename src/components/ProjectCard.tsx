@@ -1,4 +1,5 @@
 import type { Project } from "../data/projects";
+import WindowDots from "./WindowDots";
 
 const ProjectCard = ({ id, title, description, link, linkLabel, image }: Project) => (
   <li id={id} className="project-item">
@@ -11,7 +12,7 @@ const ProjectCard = ({ id, title, description, link, linkLabel, image }: Project
       aria-describedby={`${id}-description`}
     >
       <div className="window-bar" aria-hidden="true">
-        <span className="window-dots"><i /><i /><i /></span>
+        <WindowDots />
         <span>{new URL(link).hostname}</span>
       </div>
       <div className="window-preview">
